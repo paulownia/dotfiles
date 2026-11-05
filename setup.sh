@@ -106,6 +106,11 @@ section 'Step 2 -- deploy XDG configs to ~/.config' ; (
 	fi
 
 	for SRC in ${WORKING_DIR}/config/*; do
+		# gitは除外
+		if [[ $SRC == "${WORKING_DIR}/config/git" ]]; then
+			continue
+		fi
+
 		DST=${HOME}/.config/$(basename ${SRC})
 
 		if isSymlinked $SRC $DST; then
@@ -166,23 +171,53 @@ section 'Step 4 -- create custom zsh autoload directory' ; (
 )
 
 section 'Step 5 -- modify git global configuration '; (
-	EXTRA_CONFIG_PATH=${HOME}/.dotfiles/git/extra_gitconfig
+	mkdir -p ~/.config/git
+
+	# .gitconfigをXDGレイアウトにする
+	GIT_CONFIG="${HOME}/.gitconfig"
+	XDG_GIT_CONFIG="${HOME}/.config/git/config"
+
+	if [[ -e ${GIT_CONFIG} ]]; then
+		if [[ -e $XDG_GIT_CONFIG ]]; then
+			mv ${XDG_GIT_CONFIG} ${XDG_GIT_CONFIG}.org
+			warn "${XDG_GIT_CONFIG##${HOME}/} exists, rename to ${XDG_GIT_CONFIG##*/}.org"
+		fi
+
+		mv ${GIT_CONFIG} ${XDG_GIT_CONFIG}
+		changed "move .gitconfig to ${XDG_GIT_CONFIG##${HOME}/}"
+	else
+		if [[ ! -e ${XDG_GIT_CONFIG} ]]; then
+			touch ${XDG_GIT_CONFIG}
+		fi
+
+		skip "move .gitconfig to ${XDG_GIT_CONFIG##${HOME}/}"
+	fi
+
+	# config/gitの中身のみリンク
+	for SRC in ${WORKING_DIR}/config/git/*; do
+		DST=${HOME}/.config/git/$(basename ${SRC})
+		if isSymlinked $SRC $DST; then
+			skip "create symlink ${DST##${HOME}/}"
+			continue
+		fi
+
+		if [[ -e $DST ]]; then
+			mv ${DST} ${DST}.org
+			warn "${DST##${HOME}/} exists, rename to ${DST##*/}.org"
+		fi
+
+		ln -s ${SRC} ${DST}
+		changed "create symlink ${DST##${HOME}/}"
+	done
+
+	# extra git config
+	EXTRA_CONFIG_PATH=${HOME}/.dotfiles/share/git/config
 	CURRENT_EXTRA_CONFIG_PATH=$(git config --global include.path || echo "")
 
 	if [[ $CURRENT_EXTRA_CONFIG_PATH != ${EXTRA_CONFIG_PATH} ]]; then
 		git config --add --global include.path ${EXTRA_CONFIG_PATH}
-		changed "Add extra config to include.path"
+		changed "Add ${EXTRA_CONFIG_PATH##${HOME}/} to include.path"
 	else
-		skip "Add extra config to include.path"
-	fi
-
-	COMMON_IGNORE_PATH=${HOME}/.dotfiles/git/common_gitignore
-	CURRENT_COMMON_IGNORE_PATH=$(git config --global core.excludesfile || echo "")
-
-	if [[ $COMMON_IGNORE_PATH != $CURRENT_COMMON_IGNORE_PATH ]]; then
-		git config --global core.excludesfile ~/.dotfiles/git/common_gitignore
-		changed "Add common ignore list to core.excludesfile"
-	else
-		skip "Add common ignore list to core.excludesfile"
+		skip "Add ${EXTRA_CONFIG_PATH##${HOME}/} to include.path"
 	fi
 )
