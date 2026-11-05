@@ -111,9 +111,9 @@ if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
 fi
 
 # addition dotfiles zsh functions to fpath
-if [[ -d ~/.dotfiles/zsh ]]; then
-	fpath=(~/.dotfiles/zsh $fpath)
-	autoload -zU ~/.dotfiles/zsh/[^_]*(:t)
+if [[ -d ~/.dotfiles/share/zsh ]]; then
+	fpath=(~/.dotfiles/share/zsh $fpath)
+	autoload -zU ~/.dotfiles/share/zsh/[^_]*(:t)
 fi
 
 # zsh completion
