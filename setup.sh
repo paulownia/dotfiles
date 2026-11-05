@@ -180,7 +180,7 @@ section 'Step 5 -- modify git global configuration '; (
 	CURRENT_COMMON_IGNORE_PATH=$(git config --global core.excludesfile || echo "")
 
 	if [[ $COMMON_IGNORE_PATH != $CURRENT_COMMON_IGNORE_PATH ]]; then
-		git config --add --global core.excludesfile ~/.dotfiles/git/common_gitignore
+		git config --global core.excludesfile ~/.dotfiles/git/common_gitignore
 		changed "Add common ignore list to core.excludesfile"
 	else
 		skip "Add common ignore list to core.excludesfile"
