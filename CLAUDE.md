@@ -29,10 +29,11 @@ macOS/Linux。
 - `setup.sh` — 初期セットアップスクリプト。シンボリックリンクの作成や必要なディレクトリの作成を行う。繰り返し実行可能。
 - `dots/` — ホームディレクトリにリンクされるドットファイル群（`dots/zshrc` → `~/.zshrc` 等）
 - `claude/` — `~/.claude/` 以下にリンクされるClaude Code設定（CLAUDE.md, settings.json等）
-- `config/` — `~/.config/` 以下にリンクされるXDG設定（nvim, yamllint）
+- `config/` — `~/.config/` 以下にリンクされるXDG設定（nvim, yamllint, git）
+  - `config/git` は `~/.config/git/` 以下にファイル毎にリンクを作成 
 - `bin/` — PATHに追加されるユーティリティスクリプト群。.zprofileで`~/.dotfiles/bin/` がPATHに追加される。
-- `git/` — gitのglobal設定。setup.shで `git config --global include.path ...` を実行することで有効化される。
 - `zsh/` — Zsh autoload関数、補完定義。.zshrcで`~/.dotfiles/zsh/` がfpathに追加される。
+- `share/` - 各種設定ファイルから直接参照されるファイルが置かれる
 
 ### 前提コマンド類
 
