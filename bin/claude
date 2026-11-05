@@ -8,7 +8,7 @@
 # lower-precedence layer, so runtime-generated entries keep working.
 
 CLAUDE_BIN="${HOME}/.local/bin/claude"
-SETTINGS="${HOME}/.dotfiles/claude/settings.json"
+SETTINGS="${HOME}/.dotfiles/share/claude/settings.json"
 
 if [[ ! -x $CLAUDE_BIN ]]; then
 	echo "[ERROR] claude is required. ${CLAUDE_BIN} not found." >&2

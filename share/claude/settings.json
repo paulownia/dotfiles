@@ -33,7 +33,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "bash ~/.claude/statusline-command.sh"
+    "command": "bash ~/.dotfiles/share/claude/statusline-command.sh"
   },
   "language": "japanese",
   "sandbox": {

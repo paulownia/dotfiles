@@ -18,7 +18,7 @@ if [[ $OSTYPE == darwin* ]]; then
 fi
 
 # claude code env file
-export CLAUDE_ENV_FILE="$HOME/.claude/env.sh"
+export CLAUDE_ENV_FILE="$HOME/.dotfiles/share/claude/env.sh"
 
 # load local zprofile if exists
 if [[ -f ~/.zprofile.local ]]; then
