@@ -15,7 +15,7 @@
 
 Put custom completion files (`_<command>`) in `~/.local/share/zsh/functions`.
 
-For examle, in the case of the python task runner `poe`,
+For example, in the case of the python task runner `poe`,
 
 ```
 poe _zsh_completion > `~/.local/share/zsh/functions/_poe`
