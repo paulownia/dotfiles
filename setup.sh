@@ -105,12 +105,7 @@ section 'Step 2 -- deploy XDG configs to ~/.config' ; (
 		mkdir ~/.config
 	fi
 
-	for SRC in ${WORKING_DIR}/config/*; do
-		# gitは除外
-		if [[ $SRC == "${WORKING_DIR}/config/git" ]]; then
-			continue
-		fi
-
+	for SRC in ${WORKING_DIR}/config/^git; do
 		DST=${HOME}/.config/$(basename ${SRC})
 
 		if isSymlinked $SRC $DST; then
@@ -185,31 +180,23 @@ section 'Step 5 -- modify git global configuration '; (
 		skip "move .gitconfig to ${XDG_GIT_CONFIG##${HOME}/}"
 	fi
 
-	# config/gitの中身のみリンク
-	for SRC in ${WORKING_DIR}/config/git/*; do
-		DST=${HOME}/.config/git/$(basename ${SRC})
-		if isSymlinked $SRC $DST; then
-			skip "create symlink ${DST##${HOME}/}"
-			continue
-		fi
-
-		if [[ -e $DST ]]; then
-			mv ${DST} ${DST}.org
-			warn "${DST##${HOME}/} exists, rename to ${DST##*/}.org"
-		fi
-
-		ln -s ${SRC} ${DST}
-		changed "create symlink ${DST##${HOME}/}"
-	done
-
 	# extra git config
 	EXTRA_CONFIG_PATH=${HOME}/.dotfiles/share/git/config
 	CURRENT_EXTRA_CONFIG_PATH=$(git config --global include.path || echo "")
 
 	if [[ $CURRENT_EXTRA_CONFIG_PATH != ${EXTRA_CONFIG_PATH} ]]; then
 		git config --add --global include.path ${EXTRA_CONFIG_PATH}
-		changed "Add ${EXTRA_CONFIG_PATH##${HOME}/} to include.path"
+		changed "add ${EXTRA_CONFIG_PATH##${HOME}/} to include.path"
 	else
-		skip "Add ${EXTRA_CONFIG_PATH##${HOME}/} to include.path"
+		skip "add ${EXTRA_CONFIG_PATH##${HOME}/} to include.path"
+	fi
+
+	# global git ignore list
+	GLOBAL_IGNORE_PATH=${HOME}/.config/git/ignore
+	if [[ ! -e $GLOBAL_IGNORE_PATH ]]; then
+		cp "${WORKING_DIR}/share/git/ignore" "$GLOBAL_IGNORE_PATH"
+		changed "create file ${GLOBAL_IGNORE_PATH##${HOME}/}"
+	else
+		skip "create file ${GLOBAL_IGNORE_PATH##${HOME}/}"
 	fi
 )

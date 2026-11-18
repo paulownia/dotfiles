@@ -30,13 +30,16 @@ macOS/Linux。
 - `dots/` — ホームディレクトリにリンクされるドットファイル群（`dots/zshrc` → `~/.zshrc` 等）
   - `*.example` はリンクせず、拡張子を除いた名前でホームディレクトリにコピーされる（マシン固有設定の雛形）
 - `claude/` — `~/.claude/` 以下にファイル毎にリンクされるClaude Code設定（CLAUDE.md）
-- `config/` — `~/.config/` 以下にリンクされるXDG設定（nvim, yamllint, git）
-  - `config/git` は `~/.config/git/` 以下にファイル毎にリンクを作成
+- `config/` — `~/.config/` 以下にリンクされるXDG設定（nvim, yamllint）
 - `bin/` — PATHに追加されるユーティリティスクリプト群。.zprofileで`~/.dotfiles/bin/` がPATHに追加される。
 - `share/` — リンクせず、各種設定ファイルから `~/.dotfiles/share/...` のパスで直接参照されるファイル群
   - `share/zsh/` — Zsh autoload関数、補完定義。.zshrcで fpath に追加される
-  - `share/git/config` — gitのglobal設定。setup.shで `include.path` に追加される
+  - `share/git/` — gitのglobal設定。
+    - `share/git/config` — setup.shで `include.path` に追加される
+    - `share/git/ignore` — setup.sh で `~/.config/git/ignore` にコピー（存在していない場合）
   - `share/claude/` — Claude Code設定。`settings.json` は `bin/claude` が `--settings` で読み込む（`~/.claude/settings.json` はClaude Codeに書き換えられるためリンクしない）
+    
+- `~/.config/git/config` はリンクでなく、`~/.gitconfig` を移動して作成される（このリポジトリの管理外ファイル）
 
 ### 前提コマンド類
 
