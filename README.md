@@ -17,17 +17,17 @@ Put custom completion files (`_<command>`) in `~/.local/share/zsh/functions`.
 
 For example, in the case of the python task runner `poe`,
 
-```
-poe _zsh_completion > `~/.local/share/zsh/functions/_poe`
-```
+    poe _zsh_completion > ~/.local/share/zsh/functions/_poe
 
-`.zshrc` runs `compinit -C` while `~/.zcompdump` is less than 24 hours old, so new completion files are not loaded until the cache is rebuilt. Rebuild it after adding a file:
+Rebuild the completion cache (`~/.zcompdump`) after adding a file:
 
     rm ~/.zcompdump && exec zsh
 
-### docker
+`.zshrc` runs `compinit -C` while `~/.zcompdump` is less than 24 hours old, so new completion files are not loaded until the cache is rebuilt.
 
-if you install docker via brew, no need to do this step.
+### docker zsh completion
+
+If you installed Docker via Homebrew, this step is not necessary.
 
     docker completion zsh > ~/.local/share/zsh/functions/_docker
 

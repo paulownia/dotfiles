@@ -32,7 +32,7 @@ macOS/Linux。
 - `claude/` — `~/.claude/` 以下にファイル毎にリンクされるClaude Code設定（CLAUDE.md）
 - `config/` — `~/.config/` 以下にリンクされるXDG設定（nvim, yamllint）
 - `bin/` — PATHに追加されるユーティリティスクリプト群。.zprofileで`~/.dotfiles/bin/` がPATHに追加される。
-- `share/` — リンクせず、各種設定ファイルから `~/.dotfiles/share/...` のパスで直接参照されるファイル群
+- `share/` — リンクせず、各種設定ファイルから `~/.dotfiles/share/...` のパスで直接参照される、またはXDG設定ファイルの雛形として使用されるファイル群
   - `share/zsh/` — Zsh autoload関数、補完定義。.zshrcで fpath に追加される
   - `share/git/` — gitのglobal設定。
     - `share/git/config` — setup.shで `include.path` に追加される
