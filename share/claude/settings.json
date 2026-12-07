@@ -10,6 +10,7 @@
       "Read(//**/.env*)",
       "Read(~/.ssh/*)",
       "Read(~/.aws/*)",
+      "Read(~/.config/gh/hosts.yml)",
       "Read(~/.config/gcloud/*)",
       "Read(~/.docker/config.json)",
       "Read(~/.gnupg/*)",
@@ -22,7 +23,8 @@
       "Bash(gh pr reopen *)",
       "Bash(gh pr ready *)",
       "Bash(gh pr lock *)",
-      "Bash(gh pr unlock *)"
+      "Bash(gh pr unlock *)",
+      "Bash(gh pr update-branch *)"
     ],
     "ask": [
       "Bash(docker *)"
@@ -38,7 +40,6 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
-    "enableWeakerNetworkIsolation": true,
     "network": {
       "allowedDomains": [
         "github.com",
@@ -55,12 +56,14 @@
       "denyRead": [
         "~/.ssh",
         "~/.aws",
+        "~/.config/gh/host.yml",
         "~/.config/gcloud",
         "~/.docker/config.json",
         "~/.gnupg"
       ]
     },
     "excludedCommands": [
+      "gh:*",
       "gcloud:*",
       "bq:*",
       "docker:*"
