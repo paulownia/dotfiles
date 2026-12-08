@@ -28,7 +28,6 @@
     ],
     "ask": [
       "Bash(docker *)",
-      "Bash(rex *)",
       "Bash(gcloud *)",
       "Bash(bq *)"
     ],
@@ -47,6 +46,9 @@
       "allowedDomains": [
         "github.com",
         "api.github.com"
+      ],
+      "allowUnixSockets": [
+        "~/Library/Application Support/rex/server.sock"
       ]
     },
     "filesystem": {
@@ -69,8 +71,7 @@
       "gh:*",
       "gcloud:*",
       "bq:*",
-      "docker:*",
-      "rex:*"
+      "docker:*"
     ]
   },
   "skipAutoPermissionPrompt": true
