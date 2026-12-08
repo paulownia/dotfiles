@@ -76,8 +76,14 @@ permissions.denyの指定と同じパスが拒否されるように指定。
 
 - gh: `~/.ssh` と `~/.config/gh` がdenyReadのため。また、go製ツールはHTTPSアクセスでOSの証明書ストアを利用する、これがsandboxのデフォルトで拒否されるため
 - gcloud, bq: `~/.config/gcloud` がdenyReadでコマンドを実行できないため
+- rex: Rexサーバーのunixソケットへの接続がsandboxで拒否されるため
 
 sandboxから除外する代わりにdeny, allowで細かい権限設定を行う。あるいは、askで必ずユーザの承認を求めるようにする
+
+- gh: allow, denyでサブコマンドごとに設定（askに入れるとallowが無効になるため入れない）
+- docker, gcloud, bq, rex: askで必ず承認を求める
+
+`sandbox.network.allowUnixSockets` でソケットを許可する方法は使わない。sandbox内の任意のプロセス（curl、pythonなど）がソケットを直接操作でき、permissionsのルールで制御できなくなるため。rexの場合は `rex send` などで、sandbox外のペインに任意のコマンドを実行させられる
 
 
 ### 定期的な見直し

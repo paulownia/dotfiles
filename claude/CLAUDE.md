@@ -7,7 +7,7 @@ sandboxによりプロジェクト外のディレクトリに対する書き込�
 
 ## sandbox除外コマンドのループ構文の注意
 
-gh, bq, gcloud, docker コマンドはユーザレベルのsettings.jsonでsandboxから除外されている。
+gh, bq, gcloud, docker, rex コマンドはユーザレベルのsettings.jsonでsandboxから除外されている。
 
 ただし呼び出し方によってsandbox内から実行される。コマンド置換、サブシェル、ifやforなどの制御構文を含む、ディレクトリ移動を含む `cd ... && gh ...` 、パイプやリダイレクトを含む `docker ps | head`, `docker build . > build.log`、これらはsandbox内での実行になります。
 

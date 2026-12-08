@@ -27,7 +27,10 @@
       "Bash(gh pr update-branch *)"
     ],
     "ask": [
-      "Bash(docker *)"
+      "Bash(docker *)",
+      "Bash(rex *)",
+      "Bash(gcloud *)",
+      "Bash(bq *)"
     ],
     "defaultMode": "auto"
   },
@@ -66,7 +69,8 @@
       "gh:*",
       "gcloud:*",
       "bq:*",
-      "docker:*"
+      "docker:*",
+      "rex:*"
     ]
   },
   "skipAutoPermissionPrompt": true
