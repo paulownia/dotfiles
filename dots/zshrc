@@ -14,7 +14,7 @@ alias acl="/bin/ls -lhGe"
 # prompt setting
 BASE_PROMPT="%B%F{cyan}%3~%f%b"
 
-if [[ ${LC_TERMINAL} != iTerm2 && ${TERM_PROGRAM} != vscode && ${TERMINAL_EMULATOR} != *JediTerm ]]; then
+if [[ ${LC_TERMINAL} != iTerm2 && ${TERM_PROGRAM} != vscode && ${TERM_PROGRAM} != rex ]]; then
 	BASE_PROMPT="${USER}@${HOST%%.*}:${BASE_PROMPT}"
 fi
 
